@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,19690,a=>{"use strict";(0,a.i(73731).t)().then(a=>a.initWorker1API()),a.s([])},48427,a=>{a.q("/_next/static/media/sqlite3.0u3rp5kgg1rze.wasm")}]);
