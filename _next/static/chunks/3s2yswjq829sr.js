@@ -1,1 +1,0 @@
-(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,43979,a=>{"use strict";var b=a.i(19519);let c="Para usar Claude falta un paso en esta PC. Por ahora usa ChatGPT, Gemini o la IA local.";a.s(["checkClaude",0,async function(a){throw new b._(c)},"streamClaude",0,async function*(a,d,e,f,g){throw new b._(c)}])}]);
