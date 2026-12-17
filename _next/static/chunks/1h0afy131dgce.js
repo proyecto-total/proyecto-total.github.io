@@ -1027,4 +1027,44 @@
     updated_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))
   );
   ALTER TABLE papers ADD COLUMN template_id INTEGER REFERENCES templates(id) ON DELETE SET NULL;
+  `,`
+  CREATE TABLE project_links (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    label TEXT NOT NULL DEFAULT '',
+    data TEXT NOT NULL DEFAULT '{}',
+    checked_at TEXT,
+    error TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))
+  );
+  CREATE INDEX project_links_project ON project_links(project_id);
+  CREATE TABLE link_secrets (
+    link_id INTEGER PRIMARY KEY REFERENCES project_links(id) ON DELETE CASCADE,
+    data TEXT NOT NULL DEFAULT '{}'
+  );
+  CREATE TABLE project_stats (
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    date TEXT NOT NULL,
+    network TEXT NOT NULL DEFAULT '',
+    metric TEXT NOT NULL,
+    value REAL NOT NULL,
+    source TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY (project_id, date, network, metric)
+  );
+  CREATE TABLE insights (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    key TEXT NOT NULL UNIQUE,
+    area TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    title TEXT NOT NULL,
+    text TEXT NOT NULL DEFAULT '',
+    href TEXT NOT NULL DEFAULT '',
+    task TEXT NOT NULL DEFAULT '',
+    project_id INTEGER REFERENCES projects(id) ON DELETE CASCADE,
+    business_id INTEGER REFERENCES businesses(id) ON DELETE CASCADE,
+    created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+    seen INTEGER NOT NULL DEFAULT 0,
+    done INTEGER NOT NULL DEFAULT 0
+  );
   `],J=f.default.join(H,"archivos"),K=f.default.join(H,"libros"),L=f.default.join(H,"recibos"),M=f.default.join(H,"contenido"),N=f.default.join(H,"parrillas"),O=f.default.join(H,"salidas"),P="compartido",Q=a=>Number(a)>=1e9;function R(a,b=!0){let{user_version:d}=a.prepare("PRAGMA user_version").get();for(let b=d;b<I.length;b++){a.exec("BEGIN IMMEDIATE");try{if(a.prepare("PRAGMA user_version").get().user_version>b){a.exec("ROLLBACK");continue}a.exec(I[b]),a.exec(`PRAGMA user_version = ${b+1}`),a.exec("COMMIT")}catch(b){throw a.exec("ROLLBACK"),b}}b&&(0,c.loadPrefs)(a)}let S=globalThis,T=S.__totalDb??(S.__totalDb=function(){e.default.mkdirSync(H,{recursive:!0});let a=F(),{user_version:b}=a.prepare("PRAGMA user_version").get();if(b>1&&b<I.length)try{D(a,H,"antes de actualizar la app")}catch(a){console.error("[copias]",a instanceof Error?a.message:a)}return R(a),0===b&&a.exec("UPDATE areas SET name = 'Trabajo', emoji = '💼' WHERE name = '\u0043etus'; UPDATE areas SET name = 'Contenido', emoji = '🎬' WHERE name = 'YouTube';"),a}()),U=S.__totalBase??=new d,V=new Proxy(T,{get(a,b){let c=U.getStore()??a,d=Reflect.get(c,b);return"function"==typeof d?d.bind(c):d}}),W=globalThis,X=()=>W.__totalShared??(W.__totalShared=function(){e.default.mkdirSync(f.default.join(H,P),{recursive:!0});let a=F();if(R(a,!1),E()&&!E())try{G()}catch(a){console.error("[compartir]",a instanceof Error?a.message:a)}let b=a.prepare("SELECT 1 FROM sqlite_sequence WHERE name = ? AND seq >= ?");for(let c of["projects","tasks","notes","content","grids","outings","outing_expenses","outing_files","comments","things"])b.get(c,1e9)||(a.prepare("DELETE FROM sqlite_sequence WHERE name = ?").run(c),a.prepare("INSERT INTO sqlite_sequence (name, seq) VALUES (?, ?)").run(c,1e9));return a}());a.s(["BOOKS_DIR",0,K,"CONTENT_DIR",0,M,"DATA_DIR",0,H,"FILES_DIR",0,J,"GRIDS_DIR",0,N,"OUTINGS_DIR",0,O,"RECEIPTS_DIR",0,L,"SHARED",0,P,"at",0,a=>Q(a)?X():V,"atOnce",0,function(a,b){a.exec("BEGIN IMMEDIATE");try{let c=b();return a.exec("COMMIT"),c}catch(b){throw a.exec("ROLLBACK"),b}},"db",0,V,"elsewhere",0,()=>!!U.getStore(),"folderOf",0,(a,b)=>Q(b)?f.default.join(H,P,f.default.basename(a)):a,"isForeign",0,Q,"migrate",0,R,"onBase",0,(a,b)=>U.run(a,b),"shared",0,X],77825)}]);
